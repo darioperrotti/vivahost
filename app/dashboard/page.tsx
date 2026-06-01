@@ -17,48 +17,39 @@ const conversations = [
 export default function Dashboard() {
   return (
     <div style={{ display: "flex", minHeight: "100vh", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-      {/* SIDEBAR */}
       <aside style={{ width: 220, background: "#0F6E56", display: "flex", flexDirection: "column", flexShrink: 0 }}>
-        <div style={{ padding: "1.25rem 1rem", borderBottom: "1px solid rgba(255,255,255,0.1)", fontSize: 18, fontWeight: 700, color: "#fff" }}>
-          VivaHost
-        </div>
+        <div style={{ padding: "1.25rem 1rem", borderBottom: "1px solid rgba(255,255,255,0.1)", fontSize: 18, fontWeight: 700, color: "#fff" }}>VivaHost</div>
         <nav style={{ flex: 1, padding: "0.75rem 0" }}>
           {[
             { label: "Dashboard", href: "/dashboard", active: true },
-            { label: "Propiedades", href: "/properties", active: false },
+            { label: "Propiedades", href: "#", active: false },
             { label: "Conversaciones", href: "#", active: false },
             { label: "Cerraduras", href: "#", active: false },
             { label: "Alertas", href: "#", active: false },
             { label: "Analytics", href: "#", active: false },
             { label: "Configuración", href: "#", active: false },
           ].map((item) => (
-            <Link key={item.label} href={item.href} style={{ display: "block", padding: "8px 1rem", fontSize: 13, color: item.active ? "#fff" : "rgba(255,255,255,0.7)", background: item.active ? "rgba(255,255,255,0.15)" : "transparent", textDecoration: "none" }}>
+            <Link key={item.label} href={item.href} style={{ display: "block", padding: "8px 1rem", fontSize: 13, color: item.active ? "#fff" : "#fff", background: item.active ? "rgba(255,255,255,0.15)" : "transparent", textDecoration: "none" }}>
               {item.label}
             </Link>
           ))}
         </nav>
-        <div style={{ padding: "0.75rem 1rem", borderTop: "1px solid rgba(255,255,255,0.1)", fontSize: 12, color: "rgba(255,255,255,0.7)" }}>
+        <div style={{ padding: "0.75rem 1rem", borderTop: "1px solid rgba(255,255,255,0.1)", fontSize: 12, color: "#fff" }}>
           Darío · Plan Pro
         </div>
       </aside>
 
-      {/* MAIN */}
-      <main style={{ flex: 1, display: "flex", flexDirection: "column", background: "#f9fafb" }}>
-        {/* TOPBAR */}
+      <main style={{ flex: 1, display: "flex", flexDirection: "column", background: "#f9fafb", position: "relative" }}>
         <div style={{ padding: "1rem 1.5rem", background: "#fff", borderBottom: "1px solid #eee", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ fontSize: 18, fontWeight: 600 }}>Dashboard</div>
-          <Link href="/properties/new" style={{ background: "#0F6E56", color: "#fff", padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
-            + Nueva propiedad
-          </Link>
+          <Link href="/properties/new" style={{ background: "#0F6E56", color: "#fff", padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>+ Nueva propiedad</Link>
         </div>
 
         <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column", gap: 20 }}>
-          {/* ALERTA */}
           <div style={{ background: "#FAEEDA", border: "1px solid #EF9F27", borderRadius: 10, padding: "10px 16px", fontSize: 13, color: "#854F0B" }}>
             ⚠️ 2 conversaciones requieren atención humana
           </div>
 
-          {/* MÉTRICAS */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
             {[
               { label: "Propiedades", value: "3", sub: "activas" },
@@ -74,7 +65,6 @@ export default function Dashboard() {
             ))}
           </div>
 
-          {/* PROPIEDADES */}
           <div>
             <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 12 }}>Propiedades</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -100,7 +90,6 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* CONVERSACIONES */}
           <div>
             <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 12 }}>Conversaciones recientes</div>
             <div style={{ background: "#fff", border: "1px solid #eee", borderRadius: 10, overflow: "hidden" }}>
@@ -117,6 +106,11 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
+
+        {/* BOTÓN CHAT FLOTANTE */}
+        <Link href="/chat" style={{ position: "fixed", bottom: 32, right: 32, width: 56, height: 56, borderRadius: "50%", background: "#0F6E56", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, textDecoration: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.2)", zIndex: 100 }}>
+          💬
+        </Link>
       </main>
     </div>
   );
