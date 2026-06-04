@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <main style={{ minHeight: "100vh", background: "#F2F7F5", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
       {/* NAV */}
-      <nav style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1.25rem 3rem", borderBottom: "1px solid #f0f0f0", position: "sticky", top: 0, background: "#F2F7F5", zIndex: 50 }}>
+      <nav style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1.25rem 3rem", borderBottom: "1px solid #C8DDD8", position: "sticky", top: 0, background: "#F2F7F5", zIndex: 50 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#0F6E56" }}></div>
           <span style={{ fontSize: 20, fontWeight: 700, color: "#0F6E56" }}>VivaHost</span>
@@ -19,58 +19,70 @@ export default function Home() {
       </nav>
 
       {/* HERO */}
-      <section style={{ padding: "6rem 3rem 4rem", maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center", position: "relative", overflow: "visible" }}>
-        <img src="/concierge-horizontal.png" alt="Concierge" style={{ position: "absolute", left: "-5%", top: "0%", width: "105%", height: "auto", opacity: 0.40, pointerEvents: "none", zIndex: 0 }} />
-        <div style={{ position: "relative", zIndex: 1 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#E1F5EE", color: "#0F6E56", fontSize: 13, fontWeight: 500, padding: "5px 14px", borderRadius: 20, marginBottom: 28 }}>
-            <span>●</span> Nuevo — Integración con Nuki y cerraduras inteligentes
-          </div>
-          <h1 style={{ fontSize: 52, fontWeight: 800, color: "#0a0a0a", lineHeight: 1.1, marginBottom: 24, letterSpacing: "-0.02em" }}>
-            Tu recepcionista<br />
-            <span style={{ color: "#0F6E56" }}>virtual 24/7</span><br />
-            para alquileres
-          </h1>
-          <p style={{ fontSize: 18, color: "#555", lineHeight: 1.7, marginBottom: 40, maxWidth: 480 }}>
-            VivaHost atiende a tus huéspedes en español, inglés y francés, automatiza accesos con Nuki, gestiona incidencias y protege tu reputación online. Sin intervención humana.
-          </p>
-          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-            <Link href="/login" style={{ background: "#0F6E56", color: "#fff", padding: "14px 28px", borderRadius: 10, fontSize: 16, fontWeight: 700, textDecoration: "none", display: "inline-block" }}>
-              Crear mi asistente gratis →
-            </Link>
-            <Link href="/dashboard" style={{ color: "#0F6E56", fontSize: 15, fontWeight: 500, textDecoration: "none" }}>
-              Ver demo en vivo ↗
-            </Link>
-          </div>
-          <div style={{ marginTop: 32, display: "flex", gap: 24 }}>
-            {["Sin tarjeta de crédito", "Listo en 5 minutos", "Cancela cuando quieras"].map(t => (
-              <div key={t} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "#666" }}>
-                <span style={{ color: "#0F6E56", fontWeight: 700 }}>✓</span> {t}
-              </div>
-            ))}
-          </div>
-        </div>
+      <section style={{ position: "relative", minHeight: "90vh", display: "flex", flexDirection: "column", justifyContent: "center", overflow: "hidden" }}>
+        <div style={{
+          position: "absolute", inset: 0, zIndex: 0,
+          backgroundImage: "url('/concierge-horizontal.png')",
+          backgroundSize: "cover",
+          backgroundPosition: "center 20%",
+          backgroundAttachment: "fixed",
+          opacity: 0.90,
+        }} />
+        <div style={{ position: "absolute", inset: 0, zIndex: 1, background: "linear-gradient(to right, rgba(242,247,245,0.95) 40%, rgba(242,247,245,0.4) 100%)" }} />
 
-        {/* CHAT PREVIEW */}
-        <div style={{ position: "relative", zIndex: 1, marginLeft: "30%", background: "#f5f9f8", borderRadius: 20, border: "1px solid #d0e4df", overflow: "hidden", boxShadow: "0 20px 60px rgba(15,110,86,0.12)" }}>
-          <div style={{ background: "#0F6E56", padding: "0.875rem 1.25rem", display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#1D9E75", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>🏠</div>
-            <div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "#fff" }}>Asistente VivaHost</div>
-              <div style={{ fontSize: 11, color: "#9FE1CB" }}>● En línea 24/7</div>
+        <div style={{ position: "relative", zIndex: 2, maxWidth: 1200, margin: "0 auto", padding: "4rem 3rem", display: "grid", gridTemplateColumns: "1fr 400px", gap: 60, alignItems: "center", width: "100%" }}>
+          {/* TEXTO */}
+          <div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#E1F5EE", color: "#0F6E56", fontSize: 13, fontWeight: 500, padding: "5px 14px", borderRadius: 20, marginBottom: 28 }}>
+              <span>●</span> Nuevo — Integración con Nuki y cerraduras inteligentes
+            </div>
+            <h1 style={{ fontSize: 56, fontWeight: 800, color: "#0a0a0a", lineHeight: 1.1, marginBottom: 24, letterSpacing: "-0.02em" }}>
+              Tu recepcionista<br />
+              <span style={{ color: "#0F6E56" }}>virtual 24/7</span><br />
+              para alquileres
+            </h1>
+            <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, marginBottom: 40, maxWidth: 500 }}>
+              VivaHost atiende a tus huéspedes en español, inglés y francés, automatiza accesos con Nuki, gestiona incidencias y protege tu reputación online. Sin intervención humana.
+            </p>
+            <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              <Link href="/login" style={{ background: "#0F6E56", color: "#fff", padding: "14px 28px", borderRadius: 10, fontSize: 16, fontWeight: 700, textDecoration: "none", display: "inline-block" }}>
+                Crear mi asistente gratis →
+              </Link>
+              <Link href="/dashboard" style={{ color: "#0F6E56", fontSize: 15, fontWeight: 500, textDecoration: "none" }}>
+                Ver demo en vivo ↗
+              </Link>
+            </div>
+            <div style={{ marginTop: 32, display: "flex", gap: 24 }}>
+              {["Sin tarjeta de crédito", "Listo en 5 minutos", "Cancela cuando quieras"].map(t => (
+                <div key={t} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "#555" }}>
+                  <span style={{ color: "#0F6E56", fontWeight: 700 }}>✓</span> {t}
+                </div>
+              ))}
             </div>
           </div>
-          <div style={{ padding: "1.25rem", display: "flex", flexDirection: "column", gap: 12 }}>
-            {[
-              { role: "bot", text: "¡Hola! Bienvenido a tu apartamento. ¿En qué puedo ayudarte? 😊" },
-              { role: "user", text: "Llegamos tarde, el código no funciona y necesitamos una farmacia" },
-              { role: "bot", text: "Entiendo. El código correcto es 4821 🔑\n\nSi sigue sin funcionar: Carlos +34 600 123 456 (24h)\n\nFarmacia de guardia más cercana: C/ Urgell 12, a 4 min en coche 💊" },
-            ].map((m, i) => (
-              <div key={i} style={{ display: "flex", justifyContent: m.role === "user" ? "flex-end" : "flex-start" }}>
-                <div style={{ maxWidth: "82%", padding: "10px 14px", borderRadius: 14, background: m.role === "user" ? "#0F6E56" : "#fff", color: m.role === "user" ? "#fff" : "#1a1a1a", fontSize: 13, lineHeight: 1.6, border: m.role === "bot" ? "1px solid #d0e4df" : "none", borderBottomRightRadius: m.role === "user" ? 4 : 14, borderBottomLeftRadius: m.role === "bot" ? 4 : 14, whiteSpace: "pre-line" }}>
-                  {m.text}
-                </div>
+
+          {/* CHAT BUBBLE */}
+          <div style={{ background: "#f5f9f8", borderRadius: 20, border: "1px solid #d0e4df", overflow: "hidden", boxShadow: "0 20px 60px rgba(15,110,86,0.18)" }}>
+            <div style={{ background: "#0F6E56", padding: "0.875rem 1.25rem", display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#1D9E75", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>🏠</div>
+              <div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: "#fff" }}>Asistente VivaHost</div>
+                <div style={{ fontSize: 11, color: "#9FE1CB" }}>● En línea 24/7</div>
               </div>
-            ))}
+            </div>
+            <div style={{ padding: "1.25rem", display: "flex", flexDirection: "column", gap: 12 }}>
+              {[
+                { role: "bot", text: "¡Hola! Bienvenido a tu apartamento. ¿En qué puedo ayudarte? 😊" },
+                { role: "user", text: "Llegamos tarde, el código no funciona y necesitamos una farmacia" },
+                { role: "bot", text: "El código correcto es 4821 🔑\n\nSi sigue sin funcionar: Carlos +34 600 123 456 (24h)\n\nFarmacia más cercana: C/ Urgell 12, a 4 min 💊" },
+              ].map((m, i) => (
+                <div key={i} style={{ display: "flex", justifyContent: m.role === "user" ? "flex-end" : "flex-start" }}>
+                  <div style={{ maxWidth: "82%", padding: "10px 14px", borderRadius: 14, background: m.role === "user" ? "#0F6E56" : "#fff", color: m.role === "user" ? "#fff" : "#1a1a1a", fontSize: 13, lineHeight: 1.6, border: m.role === "bot" ? "1px solid #d0e4df" : "none", borderBottomRightRadius: m.role === "user" ? 4 : 14, borderBottomLeftRadius: m.role === "bot" ? 4 : 14, whiteSpace: "pre-line" }}>
+                    {m.text}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
